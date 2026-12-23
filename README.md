@@ -167,6 +167,4 @@ For each proof expect just these three axioms, possibly in a different order.
 'QS.Rigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
 ~~~
 
-All proofs and the Lean code were written by AI.
-
 This repository is licensed under the [Apache License 2.0](LICENSE).
