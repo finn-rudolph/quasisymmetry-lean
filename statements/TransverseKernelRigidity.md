@@ -44,7 +44,7 @@ On a moving arc with $G>0$ the algebraicity argument concerns the
 state over $\mathbb C(k)$. On an open $G=0$ arc the tilt equation
 gives $D^2k=k^{-3}$. Both enter the affine or repeated-root cubic
 law for $(DK)^2$ as a function of $K$ on components of $DK\ne0$.
-Periodicity and the separate constant-curvature argument are essential.
+The proof uses periodicity and the separate constant-curvature argument.
 There is no analyticity assumption on the field or on the inputs.
 
 ## Witnesses
