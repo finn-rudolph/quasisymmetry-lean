@@ -7,6 +7,12 @@ title. In the magnetohydrodynamic equilibria described below, the magnetic
 axis is a circle. Every rotation about the normal through its centre
 preserves the domain, the magnetic field and every flux surface.
 
+The repository also has Lean proofs of four theorems on
+[analytic fields](#analytic-fields), which need quasisymmetry only on some
+of the flux surfaces. For an analytic flux label they include the paper's
+theorem on analytic fields that are quasisymmetric on an interval of flux
+surfaces.
+
 TODO: link to the paper
 
 ## The theorem
@@ -62,9 +68,13 @@ The theorem leaves open whether such a surface occurs. If
 $\nabla\times \mathbf B=\lambda \mathbf B$ throughout $U$, then $\lambda$ is
 a smooth function of $s$ off the axis.
 
-The paper's other two theorems, on analytic fields quasisymmetric on an
-interval and on a smooth field that loses its symmetry, are outside this
-formalization. So is its example of quasisymmetry through third order.
+The paper's theorem on analytic fields quasisymmetric on an interval is
+formalized [below](#analytic-fields) for an analytic flux label, as
+`QS.AnalyticIntervalRigidity`. If the label is only smooth,
+`QS.AnalyticAxisymmetry` proves that the field is axisymmetric. This says
+nothing about the domain or the flux surfaces. The paper's theorem on a
+smooth field that loses its symmetry is outside this formalization. So is
+its example of quasisymmetry through third order.
 
 The [full statement and example](statements/Rigidity.md) give the exact
 winding conventions and all six conclusions. [PROOF.md](PROOF.md) explains
@@ -128,6 +138,75 @@ The pressure in this example is constant. A
 torus has varying pressure. It satisfies the hypotheses of an intermediate
 theorem, [angular rigidity](statements/AngularRigidity.md).
 
+## Analytic fields
+
+Now let $\mathbf B$ be real analytic on $U$, and keep everything else as in
+[the theorem](#the-theorem) except Boozer angles and quasisymmetry. Both are
+assumed only on the flux surfaces named below. Lean checks four statements.
+
+- [`QS.AnalyticIntervalRigidity`](statements/AnalyticIntervalRigidity.md).
+  Let $s$ be real analytic on $U\setminus\Gamma$ and let $S_t$ be
+  quasisymmetric for every $t$ in a nonempty open interval of labels. Then
+  every flux surface is quasisymmetric, the axis is a circle, and the
+  rotations $T_v$ satisfy the three equations above.
+- [`QS.AnalyticRigidity`](statements/AnalyticRigidity.md). Let $s$ be real
+  analytic as before. The same conclusion holds if the labels of the
+  quasisymmetric surfaces accumulate at the label of some flux surface.
+- [`QS.AnalyticOpenLine`](statements/AnalyticOpenLine.md). Let $s$ be
+  smooth and let some field line not be closed. The same conclusion holds
+  if the labels of the quasisymmetric surfaces accumulate at the label of
+  some flux surface or at $0$, that is at the axis.
+- [`QS.AnalyticAxisymmetry`](statements/AnalyticAxisymmetry.md). Let $s$ be
+  smooth and let $S_t$ be quasisymmetric for every $t$ in a nonempty open
+  interval of labels. Then for some point $o$ and unit vector $e$ the
+  rotation field $R(x)=e\times(x-o)$ commutes with the field,
+
+$$
+D\mathbf B(x)\,R(x)=e\times\mathbf B(x)\qquad(x\in U).
+$$
+
+The last statement is about the field alone. It does not say that the axis
+is a circle or that the rotations preserve the domain or the flux surfaces.
+The [statement page](statements/AnalyticAxisymmetry.md#what-the-theorem-does-not-claim)
+explains why.
+
+To check that the formal propositions say this, read the four files
+[AnalyticRigidity](QS/Statements/AnalyticRigidity.lean),
+[AnalyticIntervalRigidity](QS/Statements/AnalyticIntervalRigidity.lean),
+[AnalyticOpenLine](QS/Statements/AnalyticOpenLine.lean) and
+[AnalyticAxisymmetry](QS/Statements/AnalyticAxisymmetry.lean). Besides the
+eight definition files listed [above](#what-to-read) they depend on three
+more. [NestedEquilibrium](QS/Defs/NestedEquilibrium.lean) has the setting
+without quasisymmetry, the set of labels of quasisymmetric surfaces, closed
+field lines and the commutation with a rotation field. Of
+[RegularBand](QS/Defs/RegularBand.lean) only `IsBandInterval` is used, a
+nonempty open interval of labels, and of
+[RotationMatch](QS/Defs/RotationMatch.lean) only `rotationField`.
+
+Each of the four is deduced from the statement of `QS.Rigidity`, in modules
+that do not import its proof. The interval form is deduced from
+`QS.AnalyticRigidity`, the other three directly from `QS.Rigidity`:
+[`QS.AnalyticRigidity_of`](QS/Proofs/AnalyticRigidityReduction.lean),
+[`QS.AnalyticIntervalRigidity_of`](QS/Proofs/AnalyticIntervalReduction.lean),
+[`QS.AnalyticOpenLine_of`](QS/Proofs/OpenLineReduction.lean) and
+[`QS.AnalyticAxisymmetry_of`](QS/Proofs/AnalyticAxisymmetryReduction.lean).
+[PROOF.md](PROOF.md#four-theorems-on-analytic-fields) gives these proofs
+step by step. The steps have labels, and the same labels stand in the
+comments of the Lean files.
+
+Each statement has a witness in the sense [above](#the-witness):
+[`QS.AnalyticRigidity_witness`](QS/Statements/AnalyticRigidity_witness.lean),
+[`QS.AnalyticIntervalRigidity_witness`](QS/Statements/AnalyticIntervalRigidity_witness.lean),
+[`QS.AnalyticOpenLine_witness`](QS/Statements/AnalyticOpenLine_witness.lean)
+and
+[`QS.AnalyticAxisymmetry_witness`](QS/Statements/AnalyticAxisymmetry_witness.lean).
+All four use the second example mentioned above, with varying pressure. Its
+label is a polynomial, and its field is a rational function without poles on
+the domain, so both are analytic. For the two statements with a smooth
+label the label is replaced by a smooth function of it, and the witness says
+that the new label is not analytic. For `QS.AnalyticOpenLine` it also says
+that some field line is not closed.
+
 ## How to check it
 
 Install Git and the Lean toolchain manager `elan`. From the repository
@@ -166,5 +245,49 @@ For each proof expect just these three axioms, possibly in a different order.
 'QS.Rigidity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.Rigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
 ~~~
+
+The four theorems on analytic fields are checked in two parts. The first
+part does not need the proof of `QS.Rigidity`. Its first command builds the
+four statements. Its second command builds the four deductions listed
+[above](#analytic-fields) and the four witnesses. With everything they
+import from this repository, these eight targets are 208 modules. None of
+them is a table.
+
+~~~sh
+lake build QS.Statements.AnalyticRigidity QS.Statements.AnalyticIntervalRigidity \
+  QS.Statements.AnalyticOpenLine QS.Statements.AnalyticAxisymmetry
+lake build QS.Proofs.AnalyticRigidityReduction QS.Proofs.AnalyticIntervalReduction \
+  QS.Proofs.OpenLineReduction QS.Proofs.AnalyticAxisymmetryReduction \
+  QS.Proofs.AnalyticRigidity_witness QS.Proofs.AnalyticIntervalRigidity_witness \
+  QS.Proofs.AnalyticOpenLine_witness QS.Proofs.AnalyticAxisymmetry_witness
+~~~
+
+The second part applies the deductions to `QS.Rigidity.proof`. It needs the
+full build above and adds 81 small modules to it.
+
+~~~sh
+lake build QS.Proofs.AnalyticRigidity QS.Proofs.AnalyticIntervalRigidity \
+  QS.Proofs.AnalyticOpenLine QS.Proofs.AnalyticAxisymmetry
+lake env lean --stdin <<'LEAN'
+import QS.Proofs.AnalyticRigidity
+import QS.Proofs.AnalyticIntervalRigidity
+import QS.Proofs.AnalyticOpenLine
+import QS.Proofs.AnalyticAxisymmetry
+import QS.Proofs.AnalyticRigidity_witness
+import QS.Proofs.AnalyticIntervalRigidity_witness
+import QS.Proofs.AnalyticOpenLine_witness
+import QS.Proofs.AnalyticAxisymmetry_witness
+#print axioms QS.AnalyticRigidity.proof
+#print axioms QS.AnalyticIntervalRigidity.proof
+#print axioms QS.AnalyticOpenLine.proof
+#print axioms QS.AnalyticAxisymmetry.proof
+#print axioms QS.AnalyticRigidity_witness.proof
+#print axioms QS.AnalyticIntervalRigidity_witness.proof
+#print axioms QS.AnalyticOpenLine_witness.proof
+#print axioms QS.AnalyticAxisymmetry_witness.proof
+LEAN
+~~~
+
+Expect the same three axioms for each of the eight.
 
 This repository is licensed under the [Apache License 2.0](LICENSE).
