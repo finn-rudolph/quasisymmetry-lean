@@ -1,0 +1,149 @@
+module
+
+public import QS.Proofs.TransverseCenterRightOutputs
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+
+/-! Right secondary site with nonzero tilt. Divide the first slots
+by X and the angular slot by X³. In the first pressure cubic the
+coefficient of d is 16 Y − 29. Removing d leaves three linear
+equations in the angular slot V. Two determinants suffice. -/
+
+@[expose] public section
+
+namespace QS.RankTransverse.V.Fast.Angle.Right
+
+noncomputable section
+
+variable {K : Type} [Field K] [CharZero K]
+
+def slope4 (y : K) :=
+  73728*y^3-414720*y^2+776736*y-484416
+
+def slope5 (y : K) :=
+  7437312*y^4-59523264*y^3+176115456*y^2-228746016*y+110192112
+
+def slope6 (y : K) :=
+  11705499648*y^6-147734157312*y^5+767598860736*y^4-2103564397248*y^3+
+    3209400607968*y^2-2586563548848*y+860805415440
+
+def ninth (y : K) :=
+  96194304*y^9-1441051488*y^8+9520160832*y^7-36472527104*y^6+
+    89540218944*y^5-146597248632*y^4+160713252994*y^3-114203115750*y^2+
+    47845919712*y-8997597207
+
+def tenth (y : K) :=
+  7837274880*y^10-135837667872*y^9+1050145801632*y^8-4781317796736*y^7+
+    14253096734336*y^6-29219080338520*y^5+41978123101518*y^4-41998016343412*y^3+
+    28135160685518*y^2-11408310223461*y+2117388992229
+
+structure Projected (y v d : K) : Prop where
+  third : 204*y^3-1100*y^2+1984*y-1191+4*(16*y-29)*d = 0
+  fourth : slope4 y*v + 88128*y^6-912456*y^5+3900564*y^4-8844088*y^3+
+    11278708*y^2-7727758*y+2242989 = 0
+  fifth : slope5 y*v + 5883840*y^7-79614936*y^6+451692648*y^5-1397056664*y^4+
+    2553759510*y^3-2773129221*y^2+1668024739*y-432656496 = 0
+  sixth : slope6 y*v + 10073092608*y^9-182670433632*y^8+1447357121784*y^7-
+    6584985774192*y^6+18985257406592*y^5-36032030115850*y^4+45114455069465*y^3-
+    36038017124430*y^2+16730348468431*y-3456435793734 = 0
+
+/-- Clear denominators in each of the four normalized residuals.
+The first is 4 M₃ and the next two are 45 N₄ and 360 N₅. -/
+structure Rows (y v d : K) : Prop where
+  m : 204*y^3-1100*y^2+1984*y-1191+4*(16*y-29)*d = 0
+  n : 576*v*y-1152*v+6324*y^4-50996*y^3+1360*y^2*d+151772*y^2-
+    6756*y*d-198583*y-128*d^2+7576*d+96612 = 0
+  p : -10368*v*y^2+83520*v*y+14976*v*d-108288*v-152328*y^5+1668412*y^4-
+    6032*y^3*d-7192100*y^3+87480*y^2*d+15233084*y^2+8576*y*d^2-
+    311964*y*d-15895987*y-23776*d^2+294856*d+6562644 = 0
+  q : -35527680*v*y^3+68921856*v*y^2-54180864*v*y*d+165261312*v*y+
+    136811520*v*d-289474560*v+27121968*y^6-637806624*y^5-87814320*y^4*d+
+    4852434724*y^4+721723856*y^3*d-17369504080*y^3-16041728*y^2*d^2-
+    2069424544*y^2*d+32379638108*y^2+97970128*y*d^2+2451962256*y*d-
+    30628963353*y+802816*d^3-139730960*d^2-1041787452*d+11705157612 = 0
+
+/-- Finite substitution with the original N₀ and Expansion(q,6,3). With X=1 take M₃, N₄, N₅,
+N₆−4M₆/15. Here M₆ uses the logarithmic equation following the resonance, so the last
+combination cancels hV. -/
+theorem coefficients (q : Compute.check = true)
+    {i : QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input K}
+    (t : Tests i) (hx : PowerSeries.coeff 2 i.x ≠ 0) : Rows (Y i) (V i) i.d := by
+  obtain ⟨a,b,c,d⟩ := Compute.equations q t hx
+  simp only [Compute.right3,Compute.right4,Compute.right5,Compute.right6,
+    Compute.line,Compute.params,QS.PressurePlace.Formula.val,
+    QS.ParticularAlg.Fast.Branch.Signed.StarSeries.sc,
+    QS.ParticularAlg.Fast.Branch.Signed.StarSeries.args] at a b c d
+  push_cast at a b c d
+  exact ⟨by linear_combination a,by linear_combination b,
+    by linear_combination c,by linear_combination d⟩
+
+-- Remove the first, second and third powers of the profile in the three N rows.
+set_option maxHeartbeats 1600000 in
+theorem project (q : Compute.check = true) {i : QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input K}
+    (t : Tests i) (hx : PowerSeries.coeff 2 i.x ≠ 0) : Projected (Y i) (V i) i.d := by
+  suffices ∀ y v d : K, Rows y v d → Projected y v d from this _ _ _ (coefficients q t hx)
+  rintro y v d ⟨m,n,p,q⟩
+  have f : (16*y-29)*d = -(204*y^3-1100*y^2+1984*y-1191)/4 := by linear_combination m/4
+  have g := congrArg (fun z : K => z^2) f
+  have h := congrArg (fun z : K => z^3) f
+  refine ⟨m,?_,?_,?_⟩
+  · unfold slope4
+    linear_combination ((16*y-29)^2*n-(16*y-29)*(1360*y^2-6756*y+7576)*f+128*g)/2
+  · unfold slope5
+    linear_combination (-(16*y-29)^2*p+(16*y-29)*
+      (14976*v-6032*y^3+87480*y^2-311964*y+294856)*f+(8576*y-23776)*g)/2
+  unfold slope6
+  linear_combination ((16*y-29)^3*q-(16*y-29)^2*
+    (-54180864*v*y+136811520*v-87814320*y^4+721723856*y^3-2069424544*y^2+
+      2451962256*y-1041787452)*f-
+    (16*y-29)*(-16041728*y^2+97970128*y-139730960)*g-802816*h)/48
+
+theorem Projected.det {y v d : K} (p : Projected y v d) : ninth y = 0 ∧ tenth y = 0 := by
+  obtain ⟨e,f,g,h⟩ := p
+  have hn : 16*y-29 ≠ 0 := by
+    intro hy
+    rw [show y = 29/16 by linear_combination hy/16] at e
+    norm_num at e
+  simp only [slope4,slope5,slope6] at f g h
+  constructor
+  · apply mul_left_cancel₀ hn
+    rw [mul_zero,ninth]
+    linear_combination ((7437312*y^4-59523264*y^3+176115456*y^2-228746016*y+110192112)*f-
+      (73728*y^3-414720*y^2+776736*y-484416)*g)/144
+  apply mul_left_cancel₀ (pow_ne_zero 2 hn)
+  rw [mul_zero,tenth]
+  linear_combination ((11705499648*y^6-147734157312*y^5+767598860736*y^4-2103564397248*y^3+
+    3209400607968*y^2-2586563548848*y+860805415440)*f-
+    (73728*y^3-414720*y^2+776736*y-484416)*h)/144
+
+-- The Bézout identity of the two residual determinants has degrees nine and eight.
+set_option maxHeartbeats 2300000 in
+theorem Projected.impossible {y v d : K} (p : Projected y v d) : False := by
+  obtain ⟨f,g⟩ := p.det
+  unfold ninth at f
+  unfold tenth at g
+  apply (show (1:K) ≠ 0 from one_ne_zero)
+  linear_combination
+    ((14821425477634480637383691511493185223442633305572245779992624173398478860324221590471439215969280*y^9-
+      227244139965406488619956079879979781365023134791445720884652114075476805859271361816939091659852672*y^8+
+      1531265083807438093629686393121573175305154722474546944481237314087601531164821253603948667326614848*y^7-
+      5976776828861183382790548647280155031508220205138425587869779155871186151333271590778214951519734320*y^6+
+      14984787403251265804465331317489103363065774914676938833717865968364573014654810493596631360264230176*y^5-
+      25234482968166804174668795359312344679842118092313479616540493466477051662296416048576974607862129968*y^4+
+      28807662495887724406032849080188635283967127312450150235392724364568384663974897496906619604075614872*y^3-
+      21661292651251747195330867319908525599323398052700918559147355986973588110664925052105438799942407928*y^2+
+      9757387048517955172791465148801124803690820005569535004838589875750893353957919264447784124020984027*y-
+      1994620782950108986424676517426505809797351391997789692770240378846176775942370636194047772475229937)*f-
+    (181917404957591130364257503993377217529997951884614962557409700997196871143506671318535292621824*y^8-
+      2361381139423777628289144234642079327978200455545587039121732501110346023871151271208157501758080*y^7+
+      13278535577294361975463727488089479420847522775060495340789232902926151040096963596539471280384832*y^6-
+      42389044896972440733554905428906759921784698697760198378204521648191845212727747100186952526602960*y^5+
+      84422012829442705159291143053844946605599419799007244854571277618042002497659874408152160803015344*y^4-
+      108047693227483451843219308735105143971645036001968735129405336480688238380338725599587890675393504*y^3+
+      87299101146603606034183391586241881853202792961085940294118266502187875941836648819723742780683656*y^2-
+      40867179460070583840945586526650565195492222772379588695872101902405646258839989678872481859144888*y+
+      8475908041247581048268439733444080131338334327066703893908530424312150537567981082511122281040721)*g)/
+    13160836923159336411833285381524438813629654259169558384291854586530760302015644311100406332428850
+
+end
+end QS.RankTransverse.V.Fast.Angle.Right
