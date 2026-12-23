@@ -1,5 +1,7 @@
 # From quasisymmetry to rotations
 
+**All proofs and all Lean code in this repository were developed by AI.**
+
 The [hypothesis](statements/Rigidity.md#quasisymmetric-fillings) gives a
 translation symmetry of the **strength** in angle coordinates chosen
 separately on each torus. The [conclusion](statements/Rigidity.md#theorem)
