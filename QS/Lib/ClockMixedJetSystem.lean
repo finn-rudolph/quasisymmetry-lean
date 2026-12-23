@@ -48,7 +48,13 @@ theorem packed {d : ℕ} {l : CPoly} (ht : l.all (test d) = true)
   rw [← ha]
   apply dvd_mul_of_dvd_right
   have he : row d (raw s j 39) (raw s j) l = row d j.h (s.slots j) l := by
-    rfl
+    -- Slot 39 supplies the separate power of h, outside the product.
+    have prod_eq (m : ℕ) : (∏ i ∈ Finset.range 39, raw s j i ^ digit m i) =
+        ∏ i ∈ Finset.range 39, s.slots j i ^ digit m i := by
+      refine Finset.prod_congr rfl fun i hi => ?_
+      rw [raw, ite_eq_right (Finset.mem_range.mp hi).ne]
+    have last : raw s j 39 = j.h := rfl
+    simp only [row, last, prod_eq]
   rwa [he]
 
 theorem fourth : j.h^4 = C (s.n^4*(s.g⁻¹)^2)*r.h^4 := by

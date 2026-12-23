@@ -193,7 +193,8 @@ theorem column_eq {t : OTab} {m M j : ℕ} {P : Pressure.Poly} (hm : m ≤ M)
   have ht' := ht l hl (m-j) j (by omega)
   rw [MvPolynomial.coeff_C_mul, coeff_evl, coeff_tpoly] at ht'
   unfold val at ht' hface
-  simp only [terms, List.map_cons, List.sum_cons, lines_eval h hl hN _ _ hv, ← ht'] at hp
+  simp -implicitDefEqProofs only [terms, List.map_cons, List.sum_cons,
+    lines_eval h hl hN _ _ hv, ← ht'] at hp
   simp only [List.map_nil, List.prod_cons, List.prod_nil, hface, eval_cons, eval_nil,
     mono_unit, h.strength l hl, mul_zero, zero_mul, zero_add] at hp
   exact mul_left_cancel₀ (by exact_mod_cast hN : (N : ℝ) ≠ 0) hp

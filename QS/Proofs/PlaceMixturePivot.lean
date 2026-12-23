@@ -132,11 +132,9 @@ theorem divide (hn : u 3 ≠ 0) (ht : exactScale p = true) (hp : eval u p = 0) :
   have hh : mono u ((scale p).2*256^3) = u 3 ^ (scale p).2 := by
     simpa [mono_zero] using (RowLiftAlt.mono_add_units u (i := 3) (scale p).2 0
       (by simpa [digit] using hd)).1
-  have ha : eval u (mulP [((scale p).1,(scale p).2*256^3)] (quotient p)) = 0 := by
-    rw [he] at hp
-    exact hp
-  rw [eval_mulP _ _ _ (by simpa [orAll] using hc),eval_cons,eval_nil,add_zero,hh] at ha
-  exact (mul_eq_zero.mp ha).resolve_left (mul_ne_zero (by simp [hk]) (pow_ne_zero _ hn))
+  rw [he, eval_shiftP _ _ _ _ (fun t ht i =>
+    lt_of_le_of_lt (Nat.add_le_add_left (digit_le_orAll ht i) _) (noCarry_spec hc i)), hh] at hp
+  exact (mul_eq_zero.mp hp).resolve_left (mul_ne_zero (by simp [hk]) (pow_ne_zero _ hn))
 
 end
 end QS.PressurePlace.Pole.HalfSeries

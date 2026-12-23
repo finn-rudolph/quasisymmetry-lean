@@ -84,7 +84,10 @@ theorem aP_low (d : PressureData) : ∀ e : Fin 2 →₀ ℕ, e 0 + e 1 ≤ 3 �
 /-- **Through degree 3, `Xl d Z` is `Xl d Y`.** -/
 theorem degEq_xlZ (d : PressureData) (c : ℕ) :
     DegEq 3 (compP (Pressure.Xl d (Yp d)) c) (compP (Pressure.Xl d (Zp d)) c) := by
-  have hN : DegEq 3 (Yp d).N (Zp d).N := (DegEq.add_zero (aP_low d)).symm
+  -- The argument works for any initial triple. Keep its shape out of reduction.
+  unfold Zp
+  generalize Yp d = Y
+  have hN : DegEq 3 Y.N (Y.N + aP d) := (DegEq.add_zero (aP_low d)).symm
   rcases c with _ | _ | c
   · exact ((hN.D.add (DegEq.refl _ _)).sub (DegEq.refl _ _))
   · exact (DegEq.refl _ _).add ((DegEq.refl _ _).mul hN)

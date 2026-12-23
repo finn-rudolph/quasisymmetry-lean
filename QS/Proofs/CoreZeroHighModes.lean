@@ -388,7 +388,8 @@ theorem mass_bound :
   have e := intervalIntegral.integral_mono_on (μ := MeasureTheory.volume) period_pos.le
     ((d.pow 2).intervalIntegrable _ _) (continuous_const (y := C^2) |>.intervalIntegrable _ _)
     (fun v _ => by
-      have y : ‖c.b.jetOrbit 16 z v‖ ≤ C := u (z,c.b.Φ v z) ⟨s hz,g z hz v⟩
+      have y := u (z,c.b.Φ v z) ⟨s hz,g z hz v⟩
+      rw [Function.uncurry_apply_pair, ← jetOrbit] at y
       simpa only [Real.norm_eq_abs,sq_abs,Pi.pow_apply] using! pow_le_pow_left₀ (norm_nonneg _) y 2)
   rw [intervalIntegral.integral_const,sub_zero,smul_eq_mul] at e
   exact e

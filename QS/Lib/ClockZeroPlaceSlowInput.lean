@@ -122,9 +122,6 @@ private theorem retained (i : ℕ) (hi : i ∈ positions) :
   have := List.mem_range.mp hk
   omega
 
--- Kernel normalization across the two jet ranges and the displaced
--- modes in the Laurent field requires a higher heartbeat limit.
-set_option maxHeartbeats 1600000 in
 /-- The two successive blocks of six jets become the derivatives of
 P and Z. Among the profile variables only the modes change position. -/
 theorem encode_ok (u : Curve) (j : ℂ) (i : ℕ) (hi : i ∈ positions) :
@@ -145,7 +142,11 @@ theorem encode_ok (u : Curve) (j : ℂ) (i : ℕ) (hi : i ∈ positions) :
         ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
         PhaseTest.data,ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
         ite_eq_right ho,ite_eq_left hm]
-    rcases (show i = 39 ∨ i = 40 by omega) with rfl|rfl <;> rfl
+    rcases (show i = 39 ∨ i = 40 by omega) with rfl|rfl
+    · rfl
+    -- Slot 40 is the zeroth jet of the shift. Reduce the indices explicitly
+    -- so the kernel need not unfold the shift in the Laurent field.
+    simp -implicitDefEqProofs [encode,Formula.val,data,env,Tilt.env]
   rw [encode,ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
     ite_eq_right (by omega),ite_eq_right (by omega)]
   by_cases hp : i < 52

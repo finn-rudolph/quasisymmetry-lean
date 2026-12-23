@@ -75,12 +75,13 @@ theorem Common.slow_B (l : Common h v x p Y e j t .slow) :
   have m := l.initial
   rw [show Case.slow.x₁ = 3/2 by norm_num [Case.x₁,Case.speed]] at m
   have hf : Model.Fit h x p Y slow (args e j t 1 P U) e (Proj h v k⁻¹) :=
-    m.fit (by norm_num [val_sc,val,args]) rfl rfl
+    m.fit (by norm_num -implicitDefEqProofs [val_sc,val.eq_2,args]) rfl rfl
   have hm := hf.vanish m_bound l.rows.m
   have he := (l.legal 1 P U).ok slowM_ok
-  simp only [val_subF,val_sc,M₁,val,hm,mul_zero,zero_sub,neg_eq_zero] at he
+  simp -implicitDefEqProofs only [val_subF,val_sc,M₁,val.eq_2,val.eq_4,hm,
+    mul_zero,zero_sub,neg_eq_zero] at he
   have hz : slowMVal.val (args e j t 1 P U) = 0 := by
-    norm_num [ng,val,args,l.H0,l.ht,l.rows.motion.nn] at he
+    norm_num -implicitDefEqProofs [ng,val.eq_2,val.eq_4,args,l.H0,l.ht,l.rows.motion.nn] at he
     exact he
   have hc := l.cubic
   rw [Case.shift] at hc
@@ -91,7 +92,8 @@ theorem Common.slow_B (l : Common h v x p Y e j t .slow) :
     rw [Case.speed,l.B0,hg] at hg'
     unfold coef
     linear_combination 2*hg'
-  norm_num [slowMVal,D0,shift0,JB,W,val_sc,val_subF,val_sqF,val,args,l.B0,l.sine,hd,hc] at hz
+  norm_num -implicitDefEqProofs [slowMVal,D0,shift0,JB,W,val_sc,val_subF,val_sqF,
+    val.eq_1,val.eq_2,val.eq_3,val.eq_4,args,l.B0,l.sine,hd,hc] at hz
   simp only [P,U,Case.p₁,Case.u₁] at hz
   linear_combination -7*hz/20
 

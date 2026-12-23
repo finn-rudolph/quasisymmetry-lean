@@ -206,7 +206,7 @@ private theorem egH (A ω I V : ℝ) : eval (pt1 A ω I V) gH = 2 * ω ^ 2 * I ^
 theorem H_rel (A ω I V : ℝ) (hA : A ≠ 0) (hω : ω ≠ 0) :
     eval (pt1 A ω I V) Hreg + 2 * ω ^ 2 * I ^ 2 * eval (pt1 A ω I V) rawJ = 0 := by
   have e := checkProducts_sound (pt1 A ω I V) _ [] hcheck (mul_inv_cancel₀ hA) (mul_inv_cancel₀ hω)
-  simp [mono_zero, egH] at e
+  simp -implicitDefEqProofs [mono_zero, egH] at e
   linear_combination e
 
 /-- -Lreg + 480·L83 + qJ·rawJ = 0 at every regular point (L₈₃ = L + q·J). -/
@@ -214,7 +214,7 @@ theorem L_rel (A ω I V : ℝ) (hA : A ≠ 0) (hω : ω ≠ 0) :
     -eval (pt1 A ω I V) Lreg + 480 * eval (pt1 A ω I V) L83 +
       eval (pt1 A ω I V) qJ * eval (pt1 A ω I V) rawJ = 0 := by
   have e := checkProducts_sound (pt1 A ω I V) _ [] lcheck (mul_inv_cancel₀ hA) (mul_inv_cancel₀ hω)
-  simp [mono_zero] at e
+  simp -implicitDefEqProofs [mono_zero] at e
   linear_combination e
 
 /-- **Regular full-speed exclusion from the tests of `PressureRows` with the fourth pole
