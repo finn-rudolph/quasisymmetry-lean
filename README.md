@@ -1,13 +1,13 @@
 # Quasisymmetric MHD equilibria with nested flux surfaces are axisymmetric
 
-**All proofs and all Lean code in this repository were developed by AI.**
+All proofs and all Lean code in this repository were developed by AI.
 
 This is the Lean proof of Theorem 1 of Finn Rudolph's paper of the same
 title. In the magnetohydrodynamic equilibria described below, the magnetic
 axis is a circle. Every rotation about the normal through its centre
 preserves the domain, the magnetic field and every flux surface.
 
-TODO(author): link to the paper
+TODO: link to the paper
 
 ## The theorem
 

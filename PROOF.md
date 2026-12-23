@@ -1,6 +1,7 @@
 # From quasisymmetry to rotations
 
-**All proofs and all Lean code in this repository were developed by AI.**
+All proofs and all Lean code in this repository were developed by AI.
+This proof overview was also produced by AI.
 
 The [hypothesis](statements/Rigidity.md#quasisymmetric-fillings) gives a
 translation symmetry of the **strength** in angle coordinates chosen
