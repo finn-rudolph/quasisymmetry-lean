@@ -94,6 +94,40 @@ involving the actual table entries and their application in the proof.
 You need neither Python nor trust in the [generators](gen/README.md) to
 check the theorem.
 
+## The witness
+
+Lean also checks a second statement,
+[`QS.Rigidity_witness`](QS/Statements/Rigidity_witness.lean). It says that one
+concrete magnetic field satisfies **all** hypotheses of `QS.Rigidity`. None
+is left out or weakened.
+
+The purpose is to show that the theorem is not about nothing. If the
+hypotheses contradicted each other, for example through a mistake in a
+definition, no field would satisfy them. The theorem would then be true for
+trivial reasons, and Lean would accept its proof all the same. A single
+example rules this out. It does not show that the definitions mean what they
+should. For that, read the files listed above.
+
+The example is the field of a straight wire along the $z$-axis, restricted
+to a solid torus around the unit circle. In cylindrical coordinates
+$(R,\varphi,z)$ and for any constant $p_0$,
+
+$$
+\begin{gathered}
+\mathbf B=e_\varphi/R,\qquad p=p_0,\qquad s=(R^2-1)^2+R^2z^2,\\
+U=\{s<1/4\},\qquad \Gamma=\{R=1,\ z=0\}.
+\end{gathered}
+$$
+
+Lean also verifies directly what the theorem predicts here. The axis $\Gamma$
+is a circle, and the rotations about the $z$-axis preserve the domain, the
+field and every flux surface. The proof of `QS.Rigidity` does not use the witness.
+
+The pressure in this example is constant. A
+[second example](statements/AngularRigidity.md#witnesses) on the same solid
+torus has varying pressure. It satisfies the hypotheses of an intermediate
+theorem, [angular rigidity](statements/AngularRigidity.md).
+
 ## How to check it
 
 Install Git and the Lean toolchain manager `elan`. From the repository
@@ -125,7 +159,7 @@ import QS.Proofs.Rigidity_witness
 LEAN
 ~~~
 
-The second proof gives an explicit example satisfying the hypotheses.
+The first proof is the theorem, the second is [the witness](#the-witness).
 For each proof expect just these three axioms, possibly in a different order.
 
 ~~~text
