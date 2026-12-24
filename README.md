@@ -2,18 +2,16 @@
 
 All proofs and all Lean code in this repository were developed by AI.
 
-This is the Lean proof of Theorem 1 of Finn Rudolph's paper of the same
-title. In the magnetohydrodynamic equilibria described below, the magnetic
-axis is a circle. Every rotation about the normal through its centre
+Link to the paper: [https://arxiv.org/abs/2612.38852](https://arxiv.org/abs/2612.38852)
+
+This is the Lean proof of Theorem 1 in the paper. It says that for MHD
+equilibria which are quasisymmetric on every flux surface, the magnetic
+axis is a circle, and every rotation about the normal through its centre
 preserves the domain, the magnetic field and every flux surface.
 
 The repository also has Lean proofs of four theorems on
 [analytic fields](#analytic-fields), which need quasisymmetry only on some
-of the flux surfaces. For an analytic flux label they include the paper's
-theorem on analytic fields that are quasisymmetric on an interval of flux
-surfaces.
-
-TODO: link to the paper
+of the flux surfaces.
 
 ## The theorem
 
