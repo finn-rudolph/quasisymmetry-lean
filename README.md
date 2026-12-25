@@ -288,4 +288,8 @@ LEAN
 
 Expect the same three axioms for each of the eight.
 
+Lean's own kernel has rechecked all five theorems from scratch with
+`lake comparator`, including the parts of Mathlib they use. They rely only
+on the axioms `propext`, `Quot.sound` and `Classical.choice`.
+
 This repository is licensed under the [Apache License 2.0](LICENSE).
